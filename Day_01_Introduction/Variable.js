@@ -58,16 +58,59 @@ console.log(pi);
 pi = 3.14159; // ❌Error
 // const pi; // SyntaxError: Missing initializer in const declaration
 
+// Block Scope
+{
+  const secretCode = "12345";
+  console.log(secretCode); // ✅ Output: "12345" (works inside the block)
+}
+console.log(secretCode);   // ❌ ReferenceError: secretCode is not defined
+
+const User_status = "Offline";
+{
+  const User_status = "Online"; // Valid: this is a separate variable in a new block
+  console.log(User_status);     // ✅ Output: "Online"
+}
+console.log(User_status);       // ✅ Output: "Offline" (outer variable is untouched)
 
 
 // Hoisting --- var - hoisting means that before JavaScript runs your code, it invisibly lifts all var variable declarations to the top of their scope and gives them a default value of undefined.
 
-// console.log(food); // Output: undefined
-// var food = "Pizza";
-// console.log(food); // Output: "Pizza"
+console.log(food); // Output: undefined
+var food = "Pizza";
+console.log(food); // Output: "Pizza"
 
-// var food;          // 1. Declaration is lifted to the top (defaults to undefined)
-// console.log(food); // 2. Prints: undefined
-// food = "Pizza";    // 3. Value is assigned here, on the original line
-// console.log(food); // 4. Prints: "Pizza"
+var food;          // 1. Declaration is lifted to the top (defaults to undefined)
+console.log(food); // 2. Prints: undefined
+food = "Pizza";    // 3. Value is assigned here, on the original line
+console.log(food); // 4. Prints: "Pizza"
 
+console.log(score); // ReferenceError: Cannot access 'score' before initialization
+let score = 100;
+
+let city = "Ahmedabad";
+{
+  console.log(city); // ReferenceError: Cannot access 'city' before initialization
+  let city = "Surat";
+}
+
+
+/* Temporal Dead Zone (TDZ) :- The Temporal Dead Zone (TDZ) is the time between
+   when a let or const variable enters its scope (the start of the code block) and 
+   the exact line where it is actually declared. */
+/* If you try to use the variable during this "dead zone," JavaScript will throw a ReferenceError. */ 
+
+// Let in the TDZ
+// --- TDZ for 'score' starts here ---
+console.log(score); // ❌ ReferenceError: Cannot access 'score' before initialization
+
+let score = 100;    // --- TDZ for 'score' ends here ---
+console.log(score); // ✅ 100
+
+// Const in the TDZ
+{
+  // --- TDZ for 'taxRate' starts here ---
+  const total = 50 * taxRate; // ❌ ReferenceError: Cannot access 'taxRate' before initialization
+  
+  const taxRate = 0.18;       // --- TDZ for 'taxRate' ends here ---
+  console.log(total);
+}
