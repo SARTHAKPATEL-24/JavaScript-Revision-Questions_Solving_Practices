@@ -194,3 +194,12 @@ console.log(numFloat2) // 9.81
 let _num = 9.81
 let _numInt = parseInt(_num)
 console.log(_numInt) // 9
+
+// Type Coercion (Auto-conversion)
+// IavaScript auto-converts types in some operators
+console.log("5" + 1) //"51"
+console.log("5" + "1") // "51"
+console.log("5" - 1) // 4
+console.log(true + 1) // 2
+console.log(null + 1) // 1
+console.log(undefined + 1) // NaN
