@@ -21,3 +21,21 @@ A collection of JavaScript revision notes, practice questions, coding challenges
 **3. Objects, Arrays & Functions:** Objects store data in key-value pairs and allow accessing, adding, and modifying properties. Arrays store ordered collections of values and support indexing and length operations. Functions are reusable blocks of code that perform specific tasks and can return values. The `typeof` operator is used to check data types. Important exceptions: `typeof null` returns `"object"`, `typeof []` returns `"object"`, and `typeof function` returns `"function"`.
 
 **4. Type Conversion & Type Coercion:** Type Casting means manually converting one data type into another using methods like `parseInt()`, `parseFloat()`, `Number()`, and the unary `+` operator. Type Coercion means JavaScript automatically converts data types during certain operations. For example, the `+` operator can combine strings, while `-` performs numeric conversion. Boolean, Null, and Undefined also behave differently during arithmetic operations.
+
+**5. JavaScript String Methods:**
+
+JavaScript provides several built-in string methods and operations to access characters, find text, extract substrings, compare, and modify strings.
+
+- **Character Access:** `Accessing_character`, `charAt()`, `charCodeAt()` – Access characters or get their Unicode values.
+- **String Length:** `length` – Returns the total number of characters.
+- **Combining Strings:** `concat()` – Joins two or more strings.
+- **Checking Strings:** `endsWith()`, `startsWith()`, `includes()` – Check whether a string ends, starts, or contains specific text.
+- **Searching Strings:** `indexOf()`, `lastIndexOf()`, `search()`, `match()` – Find text, positions, or matching patterns.
+- **Extracting Strings:** `slice()`, `substr()`, `substring()` – Extract a portion of a string.
+- **Modifying Strings:** `replace()` – Replaces specified text with another value.
+- **Repeating Strings:** `repeat()` – Repeats a string a specified number of times.
+- **Splitting Strings:** `split()` – Converts a string into an array.
+- **Changing Case:** `toLowerCase()`, `toUpperCase()` – Converts strings into lowercase or uppercase.
+- **Removing Spaces:** `trim()` – Removes whitespace from both ends of a string.
+
+**Key Takeaway:** JavaScript strings are immutable, meaning string methods return a new string instead of changing the original string.
